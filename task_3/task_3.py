@@ -15,18 +15,27 @@ def dict_file_values(path_values):
         dict_values = json.load(f_values)
     
     return(dict_values)
+
+
     
 def main():   
     
     path_tests, path_values, path_report = map(str, sys.argv[1:4])
 
+    dict_values = dict_file_values(path_values)
     dict_tests = dict_file_tests(path_tests)
     
-    value_map = {item['id']: item['value'] for item in dict_file_values(path_values)['values']}
+    value_map = {item['id']: item['value'] for item in dict_values['values']}
 
-    for item in dict_tests['tests']:
-        item['value'] = value_map.get(item["id"],item['value']) 
-            
+    def fill_values(tests_list):
+        for test in tests_list:
+            if test['id'] in  value_map:
+                test['value'] = value_map[test['id']]
+        
+            if 'values' in test:
+                fill_values(test['values'])
+        
+    fill_values(dict_tests['tests'])
     
     with open(path_report, 'w', encoding = 'utf-8') as report_json:
         json.dump(dict_tests, report_json, indent = 4)
