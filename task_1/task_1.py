@@ -1,13 +1,17 @@
-n=5 + 1 # заменить 6 и 3 на приём параметра
-m=4
-num_list = [i for i in range(1,n)]
-new_list = num_list[0:m]
-"""while True:
-    current = 0
-    next = num_list[(current + m -1) % n]"""
-    
-def get_path():
-    current = num_list[1]
-    next = current + m - 1
+import sys
+   
+def get_path(n,m):
+    path = [1]
+    current = 1
+    while True:
+        current = (current + m - 2) % n + 1
+        if current == 1:
+            break
+        path.append(current)
+    return path
 
-print(new_list)
+# принимаем 4 аргумента для 2 масивов
+n1, m1, n2, m2 = map(int, sys.argv[1:5])
+
+path1 = get_path(n1, m1)
+path2 = get_path(n2, m2)
