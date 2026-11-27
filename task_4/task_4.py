@@ -1,10 +1,9 @@
 import statistics
-import json
 import sys
 
 def list_nums(path_list_nums: str) -> list:
     with open(path_list_nums, 'r', encoding='utf-8') as f_list_num:
-        list_nums = json.load(f_list_num)
+        list_nums = [int(line.strip()) for line in f_list_num if line.strip()]
     return(list_nums)
 
 def main():
