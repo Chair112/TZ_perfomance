@@ -19,9 +19,11 @@ def dict_file_values(path_values):
 
     
 def main():   
-    
-    path_tests, path_values, path_report = map(str, sys.argv[1:4])
-
+    try:
+        path_tests, path_values, path_report = map(str, sys.argv[1:4])
+    except ValueError as e:     
+        print(f"Ошибка: {e}")
+            
     dict_values = dict_file_values(path_values)
     dict_tests = dict_file_tests(path_tests)
     
