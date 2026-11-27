@@ -20,7 +20,7 @@ def dict_file_values(path_values):
     
 def main():   
     try:
-        path_tests, path_values, path_report = map(str, sys.argv[1:4])
+        path_values, path_tests, path_report = map(str, sys.argv[1:4])
     except ValueError as e:     
         print(f"Ошибка: {e}")
             

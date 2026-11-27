@@ -1,7 +1,7 @@
 import sys
    
 def is_natural(x):
-    return isinstance(x, int) and not isinstance(x, bool) and x > 0
+    return not(isinstance(x, int) and not isinstance(x, bool) and x > 0)
 
 def get_path(n,m):
     if is_natural(n):
